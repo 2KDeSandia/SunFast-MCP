@@ -374,8 +374,10 @@ def _avisar_webhook(aviso: dict) -> bool:
     description=(
         "Pide un camión para un viaje. Requiere origen, destino, fecha de carga "
         "(formato AAAA-MM-DD, por ejemplo 2026-12-07), tipo de equipo ('Seco' o "
-        "'Refrigerado') y, si se sabe, el producto. Antes de llamarla, confirma "
-        "con el usuario los datos del pedido. Devuelve un número de referencia."
+        "'Refrigerado') y, si se sabe, el producto (siempre pásalo si el usuario "
+        "lo mencionó). Si el usuario ya dio origen, destino, fecha y equipo, "
+        "crea el pedido de inmediato, sin pedir una confirmación extra; si falta "
+        "alguno de esos datos, pregúntalo. Devuelve un número de referencia."
     ),
     annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False),
 )
